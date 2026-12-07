@@ -79,12 +79,12 @@ class BlackJackGame {
 
         boolean playerBust = playerTurn();
 
-        if (!playerBust) {
+                if (!playerBust) {
             dealerTurn();
         } else {
             player.loseBet();
+            System.out.println("Chips: " + player.getChips());
         }
-    }
 
     /**
      * Asks the player how much they want to bet before the round starts.
