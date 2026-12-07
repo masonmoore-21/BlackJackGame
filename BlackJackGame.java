@@ -70,9 +70,16 @@ class BlackJackGame {
         System.out.println(dealer.showHandHidden());
         System.out.println(player.showHand());
 
-        if (player.hasBlackjack()) {
-            System.out.println("BLACKJACK! You win!");
-            player.winBet(2.5); // 3:2 payout plus original bet back
+                if (player.hasBlackjack()) {
+            dealer.revealHiddenCard();
+            if (dealer.getHand().isBlackjack()) {
+                System.out.println(dealer.showHand());
+                System.out.println("Both have blackjack. Push!");
+                player.pushBet();
+            } else {
+                System.out.println("BLACKJACK! You win!");
+                player.winBet(2.5); // 3:2 payout plus original bet back
+            }
             System.out.println("Chips: " + player.getChips());
             return;
         }
